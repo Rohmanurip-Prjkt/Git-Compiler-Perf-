@@ -24,6 +24,7 @@ on:
           - rksu-sus
           - rksu-sus-5.10
           - rksu-5.10
+          - bpf-staging
       KERNEL_TREE_BRANCH_2:
         description: 'Kernel Tree Branch (NEXT)'
         default: 'stable-susfs'
