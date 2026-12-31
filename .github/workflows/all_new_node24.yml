@@ -1,4 +1,4 @@
-name: Perf+ (all node24)
+name: R12 Kernel (all new with node24)
 
 on:
   pull_request:
@@ -54,6 +54,7 @@ on:
           - noksu-bpf
           - noksu-bpf-5.10
           - bpf-noksu
+          - bpf-staging-noksu
       VERSION:
         description: 'Zip Version'
         default: '1.0.0'
@@ -68,7 +69,7 @@ on:
         required: true
       CUSTOM_SED:
         description: 'Custom Kernel Version'
-        default: '-Perf+'
+        default: '-R12'
         required: false
       CLANG_TOOLCHAIN:
         description: 'Clang toolchain selection'
@@ -221,8 +222,8 @@ jobs:
       - name: Kernel Version
         run: |
           cd kernel_tree
-          if [[ "${{ github.event.inputs.CUSTOM_SED }}" != "-Perf+" ]]; then
-            sed -i -e 's/CONFIG_LOCALVERSION="-Perf+"/CONFIG_LOCALVERSION="${{ github.event.inputs.CUSTOM_SED }}"/' arch/arm64/configs/vendor/munch_defconfig
+          if [[ "${{ github.event.inputs.CUSTOM_SED }}" != "-R12" ]]; then
+            sed -i -e 's/CONFIG_LOCALVERSION="-R12"/CONFIG_LOCALVERSION="${{ github.event.inputs.CUSTOM_SED }}"/' arch/arm64/configs/vendor/munch_defconfig
           fi
 
       - name: Change LTO Configuration to THIN
@@ -486,7 +487,7 @@ jobs:
           if [[ "${{ github.event.inputs.OPLUS_FEATURES }}" == "yes" ]]; then
             EXTRA="-OPLUS"
           fi
-          echo "ZIP_NAME=[Perf+${{ matrix.branch }}${EXTRA}]-${{ github.event.inputs.VERSION }}-$COMPILED_DATE" >> $GITHUB_ENV
+          echo "ZIP_NAME=[R12-${{ matrix.branch }}${EXTRA}]-${{ github.event.inputs.VERSION }}-$COMPILED_DATE" >> $GITHUB_ENV
           echo "KERNEL_TYPE=${{ matrix.branch }}" >> $GITHUB_ENV
 
       - name: Create ZIP file
